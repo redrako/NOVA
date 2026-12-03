@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA - Assistant personnel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">N</div>
+            <span>NOVA</span>
+        </div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+
+        <nav>
+            <button class="nav-link active" data-page="accueil">⌂ <span>Accueil</span></button>
+            <button class="nav-link" data-page="planning">▦ <span>Emploi du temps</span></button>
+            <button class="nav-link" data-page="taches">✓ <span>Mes tâches</span></button>
+            <button class="nav-link" data-page="sport">♧ <span>Sport</span></button>
+            <button class="nav-link" data-page="revisions">▤ <span>Révisions</span></button>
+            <button class="nav-link" data-page="repas">◇ <span>Repas</span></button>
+            <button class="nav-link" data-page="objectifs">☆ <span>Objectifs</span></button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="nova-mini">
+                <div class="nova-avatar">✦</div>
+                <div>
+                    <strong>NOVA IA</strong>
+                    <small>Ton assistant personnel</small>
+                </div>
+            </div>
+            <button class="nav-link" data-page="assistant">✧ <span>Discuter avec NOVA</span></button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button id="menu-toggle" class="menu-toggle">☰</button>
+            <div>
+                <p class="top-label">TON ESPACE PERSONNEL</p>
+                <h2 id="page-title">Tableau de bord</h2>
+            </div>
+            <div class="profile">N</div>
+        </header>
+
+        <section id="page-content"></section>
+
+        <footer>
+            NOVA © 2026 · Ton organisation, tes objectifs.
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

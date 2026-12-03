@@ -1,0 +1,891 @@
+
+:root {
+    --background: #080d18;
+    --sidebar: #0c1424;
+    --card: #111d31;
+    --card-hover: #172640;
+    --blue: #287cff;
+    --blue-light: #60a5fa;
+    --text: #f1f5f9;
+    --muted: #8291a8;
+    --border: #1e2d45;
+    --green: #34d399;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.sidebar {
+    width: 250px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    position: fixed;
+    inset: 0 auto 0 0;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 48px;
+}
+
+.logo-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #287cff, #1645a0);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 22px #287cff55;
+}
+
+.menu-title, .top-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+nav {
+    display: grid;
+    gap: 7px;
+}
+
+.nav-link {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    padding: 13px;
+    text-align: left;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: #1b3760;
+    color: white;
+}
+
+.nav-link.active {
+    box-shadow: inset 3px 0 var(--blue);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.nova-mini {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #142743;
+    padding: 13px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.nova-mini strong, .nova-mini small {
+    display: block;
+}
+
+.nova-mini strong {
+    font-size: 13px;
+}
+
+.nova-mini small {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.nova-avatar {
+    background: #287cff;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+}
+
+.main-content {
+    margin-left: 250px;
+    padding: 30px 38px;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 38px;
+}
+
+.top-label {
+    margin-bottom: 7px;
+}
+
+.topbar h2 {
+    font-size: 25px;
+}
+
+.profile {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #1d4e89;
+    border: 1px solid #398bff;
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--card);
+    color: white;
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    border-radius: 8px;
+}
+
+.welcome {
+    background: linear-gradient(110deg, #12366a, #10203a 70%);
+    border: 1px solid #24518a;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #b7c9e2;
+    line-height: 1.7;
+}
+
+.date {
+    color: var(--blue-light);
+    font-size: 12px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.section-title {
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.task:last-child {
+    border-bottom: 0;
+}
+
+.task input {
+    accent-color: var(--blue);
+    width: 17px;
+    height: 17px;
+}
+
+.task.done span {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.action-button {
+    background: var(--blue);
+    color: white;
+    border: 0;
+    padding: 11px 16px;
+    border-radius: 9px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.action-button:hover {
+    background: #1766df;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.form-row input, .chat-input input {
+    background: #0a1425;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    width: 100%;
+    outline: none;
+}
+
+.form-row input:focus, .chat-input input:focus {
+    border-color: var(--blue);
+}
+
+.page-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.chat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 15px;
+    min-height: 350px;
+}
+
+.chat-messages {
+    min-height: 250px;
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 18px 0;
+}
+
+.message {
+    background: #1b2b45;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+.message.user {
+    background: #174b91;
+    margin-left: 25px;
+}
+
+.chat-input {
+    display: flex;
+    gap: 8px;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+footer {
+    color: #58677d;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 50px;
+    padding-bottom: 15px;
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 22px 16px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-right: 12px;
+    }
+
+    .topbar {
+        justify-content: flex-start;
+        gap: 10px;
+    }
+
+    .topbar h2 {
+        font-size: 19px;
+    }
+
+    .profile {
+        margin-left: auto;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .page-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 23px;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    .form-row {
+        flex-direction: column;
+    }
+}
+
+/* =================================
+   NOVA - EMPLOI DU TEMPS
+================================= */
+
+.planning-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.planning-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.week-grid {
+    display: grid;
+    grid-template-columns: 65px repeat(7, minmax(115px, 1fr));
+    min-width: 900px;
+}
+
+.week-cell {
+    min-height: 76px;
+    padding: 7px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.week-head {
+    min-height: 48px;
+    background: #172945;
+    color: #a9caff;
+    font-weight: 700;
+    font-size: 12px;
+    text-align: center;
+    display: grid;
+    place-items: center;
+}
+
+.time-cell {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    padding-top: 12px;
+    background: #0c1729;
+}
+
+.activity {
+    padding: 8px;
+    border-radius: 7px;
+    margin-bottom: 5px;
+    font-size: 11px;
+    border-left: 3px solid;
+    overflow-wrap: anywhere;
+}
+
+.activity strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.activity small {
+    display: block;
+    opacity: .8;
+    margin-top: 3px;
+}
+
+.activity-actions {
+    display: flex;
+    gap: 5px;
+    margin-top: 7px;
+}
+
+.activity-actions button {
+    background: #07132355;
+    color: white;
+    border: 1px solid #ffffff30;
+    border-radius: 5px;
+    padding: 4px 6px;
+    font-size: 10px;
+}
+
+.cat-cours {
+    background: #153A72;
+    border-color: #60a5fa;
+}
+
+.cat-sport {
+    background: #14532d;
+    border-color: #34d399;
+}
+
+.cat-devoirs {
+    background: #713f12;
+    border-color: #fbbf24;
+}
+
+.cat-personnel {
+    background: #581c87;
+    border-color: #c084fc;
+}
+
+.cat-autre {
+    background: #334155;
+    border-color: #94a3b8;
+}
+
+.planning-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    margin-top: 15px;
+}
+
+.planning-form label {
+    color: var(--muted);
+    font-size: 12px;
+    display: grid;
+    gap: 7px;
+}
+
+.planning-form input,
+.planning-form select {
+    width: 100%;
+    padding: 11px;
+    background: #0a1425;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.planning-form input:focus,
+.planning-form select:focus {
+    outline: 1px solid var(--blue);
+}
+
+.planning-form .full-width {
+    grid-column: 1 / -1;
+}
+
+.planning-empty {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    padding-top: 20px;
+}
+
+.planning-legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+@media (max-width: 600px) {
+    .planning-form {
+        grid-template-columns: 1fr;
+    }
+
+    .planning-form .full-width {
+        grid-column: auto;
+    }
+}
+
+/* ==========================================
+   NOVA - MODULE SPORT
+========================================== */
+
+.sport-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 30px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(75, 130, 255, 0.25);
+    border-radius: 18px;
+    background: linear-gradient(120deg, #101d39, #10121e);
+}
+
+.sport-banner h1 {
+    margin: 8px 0;
+    font-size: 28px;
+}
+
+.sport-banner p {
+    color: #aab4ca;
+}
+
+.sport-icon {
+    font-size: 52px;
+}
+
+.sport-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.sport-panel {
+    min-width: 0;
+    padding: 24px;
+    margin-top: 20px;
+    border: 1px solid #252b3b;
+    border-radius: 16px;
+    background: #141824;
+}
+
+.sport-layout .sport-panel {
+    margin-top: 0;
+}
+
+.sport-panel h2 {
+    margin: 0 0 8px;
+}
+
+.sport-panel h3 {
+    margin: 24px 0 12px;
+}
+
+.panel-description {
+    margin: 0 0 20px;
+    color: #929bad;
+    font-size: 13px;
+}
+
+.sport-form {
+    display: grid;
+    gap: 10px;
+}
+
+.sport-form label {
+    margin-top: 8px;
+    color: #c5ccda;
+    font-size: 13px;
+}
+
+.sport-form input,
+.sport-form select,
+.sport-form textarea,
+.exercise-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    color: #f3f5fa;
+    background: #0e121c;
+    border: 1px solid #30394d;
+    border-radius: 9px;
+    outline: none;
+}
+
+.sport-form input:focus,
+.sport-form select:focus,
+.sport-form textarea:focus,
+.exercise-form input:focus {
+    border-color: #4b83ff;
+}
+
+.sport-form textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.sport-extra-fields {
+    display: none;
+    gap: 10px;
+    padding-top: 5px;
+}
+
+.sport-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sport-history {
+    display: grid;
+    gap: 10px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px;
+    text-align: left;
+    color: #eef2fa;
+    background: #0e121c;
+    border: 1px solid #252d3e;
+    border-radius: 11px;
+    cursor: pointer;
+}
+
+.history-item:hover,
+.history-item.selected {
+    border-color: #4b83ff;
+    background: #18233b;
+}
+
+.history-icon {
+    font-size: 23px;
+}
+
+.history-info {
+    display: grid;
+    gap: 5px;
+    flex: 1;
+}
+
+.history-info small {
+    color: #929bad;
+}
+
+.history-arrow {
+    color: #829edb;
+    font-size: 24px;
+}
+
+.selected-session-panel {
+    margin-top: 24px;
+}
+
+.sport-detail-line,
+.exercise-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px;
+    margin-top: 10px;
+    background: #0e121c;
+    border: 1px solid #252d3e;
+    border-radius: 10px;
+}
+
+.sport-detail-line span,
+.session-notes {
+    color: #aab4ca;
+}
+
+.session-notes {
+    padding: 12px;
+    background: #0e121c;
+    border-radius: 9px;
+}
+
+.exercise-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.exercise-item small {
+    display: block;
+    margin-top: 5px;
+    color: #929bad;
+}
+
+.exercise-list {
+    display: grid;
+    gap: 8px;
+}
+
+.delete-button {
+    padding: 7px 10px;
+    color: #ff8585;
+    background: transparent;
+    border: 1px solid #56343b;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background: #382027;
+}
+
+.progress-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 14px;
+    min-height: 190px;
+    padding: 20px 5px 5px;
+}
+
+.progress-column {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    height: 170px;
+}
+
+.progress-value {
+    color: #b7c8f5;
+    font-size: 11px;
+}
+
+.progress-bar-bg {
+    display: flex;
+    align-items: flex-end;
+    width: min(42px, 100%);
+    height: 110px;
+    overflow: hidden;
+    background: #242b3b;
+    border-radius: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+    min-height: 5px;
+    background: linear-gradient(180deg, #65a2ff, #3566d6);
+    border-radius: 8px;
+}
+
+.progress-column small {
+    color: #929bad;
+    font-size: 11px;
+}
+
+.sport-recent-list {
+    display: grid;
+    gap: 10px;
+}
+
+@media (max-width: 900px) {
+    .sport-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sport-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .exercise-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .exercise-form input:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 520px) {
+    .sport-banner {
+        padding: 20px;
+    }
+
+    .sport-banner h1 {
+        font-size: 21px;
+    }
+
+    .sport-icon {
+        font-size: 35px;
+    }
+
+    .sport-panel {
+        padding: 16px;
+    }
+
+    .exercise-form {
+        grid-template-columns: 1fr;
+    }
+
+    .exercise-form input:first-child {
+        grid-column: auto;
+    }
+}
